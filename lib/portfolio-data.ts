@@ -1,12 +1,16 @@
 export const profile = {
   name: 'Anas Siddiqui',
   roles: [
+    'Frontend Developer',
+    'Java Developer',
     'Java Full Stack Developer',
     'Spring Boot Developer',
+    'Apache Kafka & AWS Messaging',
     'React.js Developer',
+    'Backend & REST API Engineer',
   ],
   tagline:
-    'I build full-stack applications end to end with Java, Spring Boot, React.js, MySQL, and REST APIs.',
+    'I engineer resilient full-stack systems and event-driven architectures with Java 21, Spring Boot 3, React 19, Apache Kafka, AWS (SQS & SNS), and MySQL.',
   email: 'anassidd7256@gmail.com',
   phone: '+91 7256996846',
   github: 'https://github.com/anas-byte-dev',
@@ -29,9 +33,9 @@ export const navLinks = [
 
 export const about = {
   bio: [
-    'I am currently training as a Java Full Stack Developer at QSpiders, sharpening a strong foundation in Core Java, Advance Java, OOP, Microservices, REST APIs,  and SQL.',
-    'I enjoy turning ideas into working software — from designing database schemas to wiring up REST APIs and building responsive React front-ends.',
-    'I have hands-on experience with CRUD operations, the MVC pattern, and database integration, and I am eager to join an engineering team as a Graduate Engineer Trainee or Java Developer.',
+    'I am currently training as a Java Full Stack Developer at QSpiders, building a rigorous foundation across Core Java, Advance Java, OOP, Microservices, REST APIs, and SQL.',
+    'I architect modern full-stack systems — from relational database schemas and reactive front-ends to asynchronous event-driven pipelines using Apache Kafka and AWS Cloud messaging (SQS & SNS).',
+    'I have hands-on experience with MVC patterns, CRUD operations, message-driven workflows, and cloud deployments, eager to contribute as an agile Java Full Stack or Cloud Developer.',
   ],
   stats: [
     { value: '4', label: 'Projects Built' },
@@ -59,15 +63,20 @@ export const skillGroups = [
       'Spring MVC',
       'REST APIs',
       'JDBC',
+      'Microservices Architecture',
     ],
   },
   {
-    title: 'AI & Cloud',
+    title: 'Cloud & Messaging',
     items: [
-      'Google Gemini AI',
-      'ReAct Multi-Tool Agents',
+      'Apache Kafka',
+      'AWS SQS (Simple Queue Service)',
+      'AWS SNS (Simple Notification Service)',
+      'AWS Cloud (EC2, S3)',
+      'Event-Driven Architecture',
       'Docker',
       'Docker Compose',
+      'Google Gemini AI',
     ],
   },
   {
@@ -79,6 +88,7 @@ export const skillGroups = [
     items: [
       'OOP & Design Patterns',
       'Multithreading & Concurrency',
+      'Asynchronous Event Streaming',
       'Collections Framework',
       'Exception Handling',
       'MVC Architecture',
@@ -137,8 +147,12 @@ export interface Project {
 export const marqueeTech = [
   'Java 17/21',
   'Spring Boot 3',
+  'Apache Kafka',
+  'AWS (SQS & SNS)',
   'React 19',
+  'AWS Cloud',
   'Google Gemini API',
+  'Event-Driven Architecture',
   'Server-Sent Events (SSE)',
   'Spring Data JPA',
   'Docker',
@@ -146,7 +160,6 @@ export const marqueeTech = [
   'OpenAPI / Swagger',
   'Vite 8',
   'Hibernate',
-  'Autonomous Agents',
   'MySQL',
   'PostgreSQL',
   'Git & GitHub',
@@ -423,7 +436,7 @@ export const experience = [
     period: 'Jul 2026 – Present',
     points: [
       'Core Java, Advanced Java, Spring Boot, Spring MVC, Hibernate, REST APIs, JDBC, MySQL, and React.js.',
-      'Hands-on practice with MVC architecture, CRUD operations, and database design.',
+      'Hands-on practice with MVC architecture, CRUD operations, database design, and asynchronous messaging with Apache Kafka & AWS SQS/SNS.',
     ],
   },
   {

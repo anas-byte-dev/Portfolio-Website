@@ -19,6 +19,8 @@ export function Navbar() {
     href: string,
   ) => {
     e.preventDefault()
+    e.stopPropagation()
+    document.body.style.overflow = ''
     setOpen(false)
     scrollToSection(href)
   }

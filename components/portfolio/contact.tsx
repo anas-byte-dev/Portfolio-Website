@@ -51,7 +51,7 @@ export function Contact() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
-          _subject: `💼 New Portfolio Message from ${form.name}`,
+          _subject: `New Portfolio Message from ${form.name}`,
           message: form.message,
           _replyto: form.email,
           _captcha: 'false',
@@ -106,7 +106,7 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            index="09 / contact"
+            index="08 / contact"
             title="Let's Connect & Collaborate"
             subtitle="I am actively looking for opportunities as a Graduate Engineer Trainee or Java Full Stack Developer. Have an opportunity or project? Let's connect!"
           />
@@ -268,7 +268,7 @@ export function Contact() {
                   <input
                     type="hidden"
                     name="_subject"
-                    value={`💼 New Portfolio Message - Anas Siddiqui`}
+                    value={`New Portfolio Message - Anas Siddiqui`}
                   />
 
                   {errorMessage && (

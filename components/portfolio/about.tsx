@@ -4,28 +4,28 @@ import { motion } from 'framer-motion'
 import { about } from '@/lib/portfolio-data'
 import { Reveal } from './reveal'
 import { SectionHeading } from './section-heading'
-import { Code2, Server, Database, ShieldCheck, Sparkles } from 'lucide-react'
+import { Code2, Server, Database, ShieldCheck, Sparkles, Radio } from 'lucide-react'
 
 const highlights = [
   {
     icon: Server,
     title: 'Robust Backend Systems',
-    desc: 'Engineering scalable enterprise backends with Spring Boot, Spring MVC, REST APIs, and Hibernate JPA.',
+    desc: 'Engineering scalable enterprise backends with Java 21, Spring Boot 3, REST APIs, and Hibernate JPA.',
+  },
+  {
+    icon: Radio,
+    title: 'Event-Driven & Cloud Messaging',
+    desc: 'Asynchronous event streaming and decoupled cloud pipelines using Apache Kafka, AWS SQS, and AWS SNS.',
   },
   {
     icon: Code2,
     title: 'Full Stack Integration',
-    desc: 'Connecting dynamic React front-ends with resilient Java backends, ensuring modular and reusable design.',
+    desc: 'Connecting dynamic React front-ends with resilient Java backends, ensuring modular, responsive design.',
   },
   {
     icon: Database,
     title: 'Relational Databases',
     desc: 'Hands-on schema design, query optimization, and transactions using MySQL and PostgreSQL.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Cyber Security Foundation',
-    desc: 'B.Tech specialization in Cyber Security, applying secure coding practices and defensive architecture.',
   },
 ]
 
@@ -113,6 +113,10 @@ export function About() {
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                   Clean OOP & SOLID design patterns
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  Event-driven messaging (Kafka & AWS SQS/SNS)
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />

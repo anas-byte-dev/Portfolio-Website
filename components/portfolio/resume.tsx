@@ -20,7 +20,7 @@ export function Resume() {
   return (
     <section id="resume" className="scroll-mt-20 sm:scroll-mt-24 relative mx-auto max-w-6xl px-5 py-24 sm:px-8">
       <SectionHeading
-        index="08 / resume"
+        index="07 / resume"
         title="Resume & Credentials"
         subtitle="Review my verified technical qualifications, academic background, and professional training or download the complete PDF copy."
       />

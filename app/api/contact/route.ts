@@ -65,7 +65,7 @@ export async function POST(req: Request) {
         from: `"${name} (via Portfolio)" <${smtpUser}>`,
         to: recipientEmail,
         replyTo: `"${name}" <${email}>`,
-        subject: `💼 New Portfolio Message from ${name}${subject ? `: ${subject}` : ''}`,
+        subject: `New Portfolio Message from ${name}${subject ? `: ${subject}` : ''}`,
         html: `
           <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; background-color: #0f172a; color: #f8fafc; border-radius: 12px; overflow: hidden; border: 1px solid #334155;">
             <div style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); padding: 24px; text-align: center;">
@@ -101,7 +101,7 @@ export async function POST(req: Request) {
                   Reply Directly to ${name}
                 </a>
                 <p style="margin: 12px 0 0 0; font-size: 12px; color: #64748b;">
-                  💡 You can also simply click "Reply" in your email client, and it will respond directly to ${email}.
+                  Tip: You can also simply click "Reply" in your email client, and it will respond directly to ${email}.
                 </p>
               </div>
             </div>
@@ -178,7 +178,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           name,
           email,
-          _subject: `💼 New Portfolio Message from ${name}${subject ? `: ${subject}` : ''}`,
+          _subject: `New Portfolio Message from ${name}${subject ? `: ${subject}` : ''}`,
           message,
           _replyto: email,
           _captcha: 'false',

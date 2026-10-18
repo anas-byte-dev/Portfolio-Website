@@ -17,44 +17,90 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { profile } from '@/lib/portfolio-data'
-import { GithubIcon, LinkedinIcon } from './icons'
+import {
+  GithubIcon,
+  LinkedinIcon,
+  JavaIcon,
+  SpringIcon,
+  ReactIcon,
+  MySQLIcon,
+} from './icons'
 import { scrollToSection } from '@/lib/scroll'
 
-function useTypewriter(words: string[]) {
-  const [text, setText] = useState('')
-  const [wordIndex, setWordIndex] = useState(0)
-  const [deleting, setDeleting] = useState(false)
+function RoleLineAnimator({ roles }: { roles: string[] }) {
+  const [index, setIndex] = useState(0)
+  const [displayedText, setDisplayedText] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
-    const current = words[wordIndex % words.length]
-    const done = text === current
-    const empty = text === ''
+    const currentRole = roles[index % roles.length]
+    let timeout: NodeJS.Timeout
 
-    let delay = deleting ? 40 : 80
-    if (done && !deleting) delay = 1600
-    if (empty && deleting) delay = 350
-
-    const timeout = setTimeout(() => {
-      if (!deleting && done) {
-        setDeleting(true)
-        return
-      }
-      if (deleting && empty) {
-        setDeleting(false)
-        setWordIndex((i) => i + 1)
-        return
-      }
-      setText((prev) =>
-        deleting
-          ? current.slice(0, prev.length - 1)
-          : current.slice(0, prev.length + 1),
-      )
-    }, delay)
+    if (!isDeleting && displayedText === currentRole) {
+      // Pause at full text so user can read
+      timeout = setTimeout(() => setIsDeleting(true), 2000)
+    } else if (isDeleting && displayedText === '') {
+      // Move to next role line
+      setIsDeleting(false)
+      setIndex((prev) => (prev + 1) % roles.length)
+      timeout = setTimeout(() => {}, 280)
+    } else {
+      const speed = isDeleting ? 28 : 60
+      timeout = setTimeout(() => {
+        setDisplayedText((prev) =>
+          isDeleting
+            ? currentRole.slice(0, prev.length - 1)
+            : currentRole.slice(0, prev.length + 1),
+        )
+      }, speed)
+    }
 
     return () => clearTimeout(timeout)
-  }, [text, deleting, wordIndex, words])
+  }, [displayedText, isDeleting, index, roles])
 
-  return text
+  return (
+    <div className="mt-5 space-y-3">
+      {/* Active Line-by-Line Animated Terminal Prompt */}
+      <div className="flex min-h-10 items-center font-mono text-base sm:text-xl">
+        <span className="text-muted-foreground mr-2 font-semibold select-none">$</span>
+        <span className="font-semibold bg-gradient-to-r from-primary via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
+          {displayedText}
+        </span>
+        <span className="ml-1 inline-block h-5 w-[2.5px] animate-pulse bg-primary" />
+      </div>
+
+      {/* Line-by-Line Role Progress Indicators */}
+      <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] sm:text-xs">
+        {roles.map((role, idx) => {
+          const isActive = idx === index % roles.length
+          return (
+            <button
+              key={role}
+              type="button"
+              onClick={() => {
+                setIndex(idx)
+                setDisplayedText('')
+                setIsDeleting(false)
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition-all ${
+                isActive
+                  ? 'border border-primary/50 bg-primary/15 text-primary font-semibold shadow-xs ring-1 ring-primary/30'
+                  : 'border border-border/60 bg-card/60 text-muted-foreground hover:border-primary/40 hover:text-foreground'
+              }`}
+              title={`Jump to ${role}`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full transition-all ${
+                  isActive ? 'bg-primary scale-125' : 'bg-muted-foreground/40'
+                }`}
+              />
+              <span>{role}</span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
 }
 
 const socials = [
@@ -64,8 +110,6 @@ const socials = [
 ]
 
 export function Hero() {
-  const typed = useTypewriter(profile.roles)
-
   return (
     <section
       id="home"
@@ -86,7 +130,7 @@ export function Hero() {
               <span className="relative inline-flex h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-cyan-500" />
             </span>
             <span className="truncate sm:whitespace-normal">
-              Available for GET & Java Developer Roles
+              Available for Frontend, Java & Full Stack Roles
             </span>
           </motion.div>
 
@@ -103,18 +147,13 @@ export function Hero() {
             </span>
           </motion.h1>
 
-          {/* Animated Role Prompt */}
+          {/* Line-by-Line Animated Role Prompt */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-5 flex min-h-9 items-center font-mono text-base text-primary sm:text-xl"
           >
-            <span className="text-muted-foreground mr-2 font-semibold">
-              $
-            </span>
-            <span className="font-semibold">{typed}</span>
-            <span className="ml-1 inline-block h-5 w-[2.5px] animate-pulse bg-primary" />
+            <RoleLineAnimator roles={profile.roles} />
           </motion.div>
 
           {/* Tagline */}
@@ -211,9 +250,9 @@ export function Hero() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-6 -left-6 z-20 hidden items-center gap-1.5 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
+            className="absolute -top-6 -left-6 z-20 hidden items-center gap-2 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
           >
-            <span className="text-amber-500">☕</span>
+            <JavaIcon className="h-4 w-4 text-amber-500 shrink-0" />
             <span>Java 21</span>
           </motion.div>
 
@@ -225,9 +264,9 @@ export function Hero() {
               ease: 'easeInOut',
               delay: 0.6,
             }}
-            className="absolute -bottom-5 -left-4 z-20 hidden items-center gap-1.5 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
+            className="absolute -bottom-5 -left-4 z-20 hidden items-center gap-2 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
           >
-            <span className="text-emerald-500">🍃</span>
+            <SpringIcon className="h-4 w-4 text-emerald-500 shrink-0" />
             <span>Spring Boot</span>
           </motion.div>
 
@@ -239,9 +278,9 @@ export function Hero() {
               ease: 'easeInOut',
               delay: 1.2,
             }}
-            className="absolute -top-6 -right-4 z-20 hidden items-center gap-1.5 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
+            className="absolute -top-6 -right-4 z-20 hidden items-center gap-2 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
           >
-            <span className="text-sky-400">⚛️</span>
+            <ReactIcon className="h-4 w-4 text-sky-400 shrink-0" />
             <span>React.js</span>
           </motion.div>
 
@@ -253,9 +292,9 @@ export function Hero() {
               ease: 'easeInOut',
               delay: 1.8,
             }}
-            className="absolute -bottom-5 -right-5 z-20 hidden items-center gap-1.5 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
+            className="absolute -bottom-5 -right-5 z-20 hidden items-center gap-2 rounded-xl border border-border/80 bg-card/90 px-3 py-1.5 font-mono text-xs font-semibold shadow-lg backdrop-blur-md lg:flex"
           >
-            <span className="text-blue-500">🐬</span>
+            <MySQLIcon className="h-4 w-4 text-blue-500 shrink-0" />
             <span>MySQL</span>
           </motion.div>
 
@@ -275,10 +314,19 @@ const files = {
 @Component
 public class Developer {
   private final String name = "Anas Siddiqui";
-  private final String role = "Java Full Stack Developer";
-  private final String[] stack = {
-    "Java 21", "Spring Boot", "React.js", "MySQL"
+  private final String[] roles = {
+    "Frontend Developer", "Java Developer",
+    "Java Full Stack Developer", "Spring Boot Developer"
   };
+  private final String[] stack = {
+    "Java 21", "Spring Boot 3", "React 19",
+    "Apache Kafka", "AWS SQS & SNS", "MySQL"
+  };
+
+  @KafkaListener(topics = "portfolio.events")
+  public void handleEvent(PortfolioEvent event) {
+    log.info("Processing cloud event: {}", event.getId());
+  }
 
   public Status buildSolution() {
     return new Status("Engine online: ready for production!");
@@ -292,13 +340,23 @@ public class Developer {
   port: 8080
 
 spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: portfolio-group
+      auto-offset-reset: earliest
+  cloud:
+    aws:
+      sqs:
+        queue: events-queue
+      sns:
+        topic-arn: arn:aws:sns:us-east-1:123456789012:notifications
   datasource:
     url: jdbc:mysql://localhost:3306/portfolio_db
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true`,
+      ddl-auto: update`,
   },
   sql: {
     name: 'schema.sql',
@@ -310,6 +368,7 @@ CREATE TABLE developers (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   specialization VARCHAR(100),
+  cloud_messaging VARCHAR(100) DEFAULT 'KAFKA_AWS_SQS',
   status VARCHAR(50) DEFAULT 'ACTIVE'
 );`,
   },
@@ -338,23 +397,25 @@ function InteractiveTerminalCard() {
     setTimeout(() => {
       setLogs((prev) => [
         ...prev,
-        '[INFO] Compiling Developer.java & schema...',
+        '[INFO] Compiling Developer.java, Kafka listeners & AWS queues...',
       ])
     }, 450)
 
     setTimeout(() => {
       setLogs((prev) => [
         ...prev,
-        '[INFO] Starting Application using Java 17 on port 8080',
+        '[INFO] Starting Application using Java 21 on port 8080',
         '2026-09-10 INFO  HikariDataSource : Connected to MySQL db `portfolio_db`',
+        '2026-09-10 INFO  KafkaConsumer    : Subscribed to topic `portfolio.events`',
+        '2026-09-10 INFO  AwsSqsListener   : Amazon SQS queue listener ready',
       ])
-    }, 900)
+    }, 950)
 
     setTimeout(() => {
       setLogs((prev) => [
         ...prev,
         '[SUCCESS] Tomcat initialized on port 8080 (http)',
-        '✨ Anas Siddiqui: Ready to engineer high-impact solutions!',
+        '>> Anas Siddiqui: Ready to engineer high-impact solutions!',
       ])
       setIsRunning(false)
     }, 1500)
@@ -504,7 +565,7 @@ function InteractiveTerminalCard() {
                     initial={{ opacity: 0, x: -6 }}
                     animate={{ opacity: 1, x: 0 }}
                     className={
-                      log.includes('[SUCCESS]') || log.includes('✨')
+                      log.includes('[SUCCESS]') || log.includes('>>')
                         ? 'text-cyan-400 font-semibold'
                         : log.includes('2026')
                         ? 'text-indigo-400'
