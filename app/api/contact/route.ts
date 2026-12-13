@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       )
     }
 
-    const recipientEmail = process.env.CONTACT_EMAIL || 'anassidd7256@gmail.com'
+    const recipientEmail = process.env.CONTACT_EMAIL || 'anassiddiqui6846@gmail.com'
     const smtpUser = process.env.SMTP_USER || process.env.GMAIL_USER
     const smtpPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD
     const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com'
@@ -120,7 +120,7 @@ export async function POST(req: Request) {
             <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; background-color: #0f172a; color: #f8fafc; border-radius: 12px; overflow: hidden; border: 1px solid #334155;">
               <div style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); padding: 24px; text-align: center;">
                 <h2 style="margin: 0; color: #ffffff; font-size: 22px; font-weight: 700;">Thank You for Reaching Out!</h2>
-                <p style="margin: 6px 0 0 0; color: #f0fdf4; font-size: 13px;">Anas Siddiqui · Java Full Stack Developer</p>
+                <p style="margin: 6px 0 0 0; color: #f0fdf4; font-size: 13px;">Anas Siddiqui · Software Engineer</p>
               </div>
               
               <div style="padding: 24px;">
@@ -143,7 +143,7 @@ export async function POST(req: Request) {
                 <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #334155;">
                   <p style="margin: 0 0 8px 0; font-size: 13px; color: #94a3b8;">Warm regards,</p>
                   <p style="margin: 0; font-size: 15px; font-weight: 700; color: #f8fafc;">Anas Siddiqui</p>
-                  <p style="margin: 2px 0 10px 0; font-size: 12px; color: #10b981;">Java Full Stack Developer</p>
+                  <p style="margin: 2px 0 10px 0; font-size: 12px; color: #10b981;">Software Engineer · Java & Full Stack</p>
                   <p style="margin: 0; font-size: 12px; color: #64748b;">
                     LinkedIn: <a href="https://linkedin.com/in/anas-siddiqui-b46a23209" style="color: #06b6d4; text-decoration: none;">linkedin.com/in/anas-siddiqui</a> | 
                     GitHub: <a href="https://github.com/anas-byte-dev" style="color: #06b6d4; text-decoration: none;">github.com/anas-byte-dev</a>
@@ -194,7 +194,7 @@ export async function POST(req: Request) {
           success: true,
           method: 'formsubmit-activation',
           message:
-            "FormSubmit sent an 'Activate Form' confirmation email to your Gmail (anassidd7256@gmail.com). Please click that link once to activate!",
+            "FormSubmit sent an 'Activate Form' confirmation email to your Gmail (anassiddiqui6846@gmail.com). Please click that link once to activate!",
         })
       }
 

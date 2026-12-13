@@ -32,6 +32,7 @@ Open http://localhost:3000
 
 ## Contact
 
-- Email: anassidd7256@gmail.com
+- Email: anassiddiqui6846@gmail.com
 - LinkedIn: linkedin.com/in/anas-siddiqui-b46a23209
+- LeetCode: leetcode.com/u/AnasBit
 - GitHub: github.com/anas-byte-dev

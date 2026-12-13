@@ -80,21 +80,13 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <motion.a
+        <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.98 }}
-          className="group flex items-center font-mono text-sm font-semibold tracking-tight"
+          className="font-mono text-sm font-semibold tracking-tight text-foreground hover:text-primary transition-colors"
         >
-          <span className="text-primary transition-transform group-hover:-translate-x-0.5">
-            {'<'}
-          </span>
-          <span className="px-1 text-foreground">anas</span>
-          <span className="text-primary transition-transform group-hover:translate-x-0.5">
-            {'/ >'}
-          </span>
-        </motion.a>
+          anas.dev
+        </a>
 
         {/* Desktop Navigation */}
         <ul className="hidden items-center gap-1 rounded-full border border-border/50 bg-card/40 p-1.5 backdrop-blur-md lg:flex">

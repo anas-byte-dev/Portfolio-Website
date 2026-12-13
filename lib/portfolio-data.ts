@@ -1,22 +1,25 @@
 export const profile = {
   name: 'Anas Siddiqui',
+  headline: 'Software Engineer',
+  location: 'New Delhi, India',
+  availability: 'Immediate joiner · Open to relocation',
   roles: [
-    'Frontend Developer',
+    'Software Engineer',
     'Java Developer',
-    'Java Full Stack Developer',
-    'Spring Boot Developer',
-    'Apache Kafka & AWS Messaging',
-    'React.js Developer',
-    'Backend & REST API Engineer',
+    'Spring Boot Backend Engineer',
+    'Full Stack Developer (React 19)',
   ],
   tagline:
-    'I engineer resilient full-stack systems and event-driven architectures with Java 21, Spring Boot 3, React 19, Apache Kafka, AWS (SQS & SNS), and MySQL.',
-  email: 'anassidd7256@gmail.com',
+    '2026 B.Tech CSE (Cyber Security) graduate and Diploma holder (9.02/10 Distinction). I build concurrent backend APIs in Java & Spring Boot, clean PostgreSQL/MySQL schemas, and React 19 interfaces.',
+  email: 'anassiddiqui6846@gmail.com',
   phone: '+91 7256996846',
   github: 'https://github.com/anas-byte-dev',
   githubHandle: 'github.com/anas-byte-dev',
   linkedin: 'https://linkedin.com/in/anas-siddiqui-b46a23209',
-  linkedinHandle: 'linkedin.com/in/anas-siddiqui',
+  linkedinHandle: 'linkedin.com/in/anas-siddiqui-b46a23209',
+  leetcode: 'https://leetcode.com/u/AnasBit',
+  leetcodeHandle: 'leetcode.com/u/AnasBit',
+  portfolioUrl: 'https://anas-sidd-portfolio.vercel.app',
   resume: '/resume.pdf',
 }
 
@@ -24,89 +27,127 @@ export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Training', href: '#experience' },
   { label: 'Education', href: '#education' },
-  { label: 'Certifications', href: '#certifications' },
   { label: 'Resume', href: '#resume' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const about = {
   bio: [
-    'I am currently training as a Java Full Stack Developer at QSpiders, building a rigorous foundation across Core Java, Advance Java, OOP, Microservices, REST APIs, and SQL.',
-    'I architect modern full-stack systems — from relational database schemas and reactive front-ends to asynchronous event-driven pipelines using Apache Kafka and AWS Cloud messaging (SQS & SNS).',
-    'I have hands-on experience with MVC patterns, CRUD operations, message-driven workflows, and cloud deployments, eager to contribute as an agile Java Full Stack or Cloud Developer.',
+    'I am a 2026 B.Tech Computer Science (Cyber Security) graduate from GEC Samastipur and a Diploma holder in CSE from MANUU Hyderabad (9.02/10, Distinction). Currently based in New Delhi and open to relocation for Associate Software Engineer, Java Developer, and Full Stack roles.',
+    'Most of my work lives on the backend: designing REST APIs with Java (8/17/25) and Spring Boot, protecting routes with stateless JWT and RBAC, tuning JPA/Hibernate queries to eliminate N+1 bottlenecks, and handling concurrent writes safely in PostgreSQL and MySQL.',
+    'On the frontend, I pair those APIs with React 19, TypeScript, and Tailwind CSS — shipping complete, containerized products from database schema and JUnit/MockMvc tests all the way to Docker on Render and Vercel.',
   ],
-  stats: [
-    { value: '4', label: 'Projects Built' },
-    { value: 'B.Tech', label: 'CSE — Cyber Security' },
-    { value: 'Full Stack', label: 'Java Trainee' },
+  highlights: [
+    { label: 'Degree', value: 'B.Tech CSE (Cyber Security) · 2026' },
+    { label: 'Diploma', value: '9.02 / 10 CGPA (Distinction)' },
+    { label: 'Flagship API', value: '32 Endpoints · 18 Passing Tests' },
+    { label: 'Availability', value: 'Immediate Joiner · Open to Relocate' },
   ],
 }
 
-export const skillGroups = [
+export interface SkillItem {
+  name: string
+  logo: string
+  note?: string
+}
+
+export interface SkillGroup {
+  title: string
+  summary: string
+  items: SkillItem[]
+}
+
+export const skillGroups: SkillGroup[] = [
   {
     title: 'Languages',
-    items: ['Java (Core & Advanced)', 'Java 21'],
-  },
-  {
-    title: 'Frontend',
-    items: ['React 19', 'React.js', 'JavaScript', 'HTML5', 'CSS3', 'Vite'],
+    summary: 'Core programming, querying & web markup',
+    items: [
+      { name: 'Java', logo: 'java', note: 'Core, 8 / 17 / 25' },
+      { name: 'SQL', logo: 'sql', note: 'Joins, Indexing, ACID' },
+      { name: 'JavaScript', logo: 'javascript', note: 'ES6+' },
+      { name: 'TypeScript', logo: 'typescript', note: 'Strict typing' },
+      { name: 'Python', logo: 'python', note: 'Basics' },
+      { name: 'HTML5', logo: 'html5', note: 'Semantic markup' },
+      { name: 'CSS3', logo: 'css3', note: 'Responsive layouts' },
+    ],
   },
   {
     title: 'Backend',
+    summary: 'REST services, security & ORM persistence',
     items: [
-      'Spring Boot 3',
-      'Spring Security 6',
-      'Spring Data JPA',
-      'Hibernate',
-      'Spring MVC',
-      'REST APIs',
-      'JDBC',
-      'Microservices Architecture',
+      { name: 'Spring Boot', logo: 'springboot', note: 'Spring Boot 3 / 4' },
+      { name: 'Spring MVC', logo: 'spring', note: 'Controllers & routing' },
+      { name: 'Spring Security', logo: 'springsecurity', note: 'JWT & 5-Role RBAC' },
+      { name: 'Spring Data JPA', logo: 'jpa', note: 'Locks & Repositories' },
+      { name: 'Hibernate', logo: 'hibernate', note: 'ORM & Caching' },
+      { name: 'JDBC', logo: 'jdbc', note: 'Low-level SQL' },
+      { name: 'REST APIs', logo: 'rest', note: 'JSON contracts' },
     ],
   },
   {
-    title: 'Cloud & Messaging',
+    title: 'Frontend',
+    summary: 'Modern React interfaces & client tooling',
     items: [
-      'Apache Kafka',
-      'AWS SQS (Simple Queue Service)',
-      'AWS SNS (Simple Notification Service)',
-      'AWS Cloud (EC2, S3)',
-      'Event-Driven Architecture',
-      'Docker',
-      'Docker Compose',
-      'Google Gemini AI',
+      { name: 'React.js', logo: 'react', note: 'React 19' },
+      { name: 'React Router', logo: 'reactrouter', note: 'SPA navigation' },
+      { name: 'Tailwind CSS', logo: 'tailwindcss', note: 'Utility styling' },
+      { name: 'Vite', logo: 'vite', note: 'Fast bundler' },
+      { name: 'Axios', logo: 'axios', note: 'HTTP client' },
+      { name: 'Next.js', logo: 'nextjs', note: 'App Router' },
+      { name: 'jsPDF', logo: 'jspdf', note: 'PDF generation' },
     ],
   },
   {
-    title: 'Database',
-    items: ['MySQL', 'PostgreSQL', 'H2 Database'],
-  },
-  {
-    title: 'Concepts',
+    title: 'Databases',
+    summary: 'Relational modeling & query performance',
     items: [
-      'OOP & Design Patterns',
-      'Multithreading & Concurrency',
-      'Asynchronous Event Streaming',
-      'Collections Framework',
-      'Exception Handling',
-      'MVC Architecture',
-      'CRUD Operations',
+      { name: 'PostgreSQL', logo: 'postgresql', note: 'Primary RDBMS' },
+      { name: 'MySQL', logo: 'mysql', note: 'Relational DB' },
+      { name: 'Supabase', logo: 'supabase', note: 'Managed Postgres' },
+      { name: 'H2 Database', logo: 'h2', note: 'In-memory testing' },
+      { name: 'SQL Indexing', logo: 'indexing', note: 'Query tuning' },
+      { name: 'N+1 Optimization', logo: 'optimization', note: 'Batch + Cache' },
     ],
   },
   {
-    title: 'Tools',
+    title: 'Tools & CS',
+    summary: 'Build, testing, containers & core CS',
     items: [
-      'Git',
-      'GitHub',
-      'Postman',
-      'Maven',
-      'Swagger / OpenAPI',
-      'IntelliJ IDEA',
-      'VS Code',
+      { name: 'Git', logo: 'git', note: 'Version control' },
+      { name: 'GitHub', logo: 'github', note: 'Repos & PRs' },
+      { name: 'Docker', logo: 'docker', note: 'Containers' },
+      { name: 'Maven', logo: 'maven', note: 'Build & deps' },
+      { name: 'Postman', logo: 'postman', note: 'API testing' },
+      { name: 'Swagger / OpenAPI', logo: 'swagger', note: 'API docs' },
+      { name: 'JUnit 5', logo: 'junit', note: 'Unit testing' },
+      { name: 'MockMvc', logo: 'mockmvc', note: 'Controller tests' },
+      { name: 'OOP', logo: 'oop', note: 'Design & SOLID' },
+      { name: 'Collections', logo: 'collections', note: 'Java Collections' },
+      { name: 'DSA', logo: 'dsa', note: 'Problem solving' },
+      { name: 'DBMS', logo: 'dbms', note: 'Normalization & ACID' },
     ],
   },
+]
+
+export const marqueeTech: { name: string; logo: string }[] = [
+  { name: 'Java 25', logo: 'java' },
+  { name: 'Spring Boot', logo: 'springboot' },
+  { name: 'Spring Security', logo: 'springsecurity' },
+  { name: 'Hibernate', logo: 'hibernate' },
+  { name: 'PostgreSQL', logo: 'postgresql' },
+  { name: 'MySQL', logo: 'mysql' },
+  { name: 'React 19', logo: 'react' },
+  { name: 'TypeScript', logo: 'typescript' },
+  { name: 'Tailwind CSS', logo: 'tailwindcss' },
+  { name: 'Next.js', logo: 'nextjs' },
+  { name: 'Docker', logo: 'docker' },
+  { name: 'Maven', logo: 'maven' },
+  { name: 'JUnit 5', logo: 'junit' },
+  { name: 'Postman', logo: 'postman' },
+  { name: 'Swagger', logo: 'swagger' },
+  { name: 'Git', logo: 'git' },
 ]
 
 export interface TechCategory {
@@ -125,6 +166,11 @@ export interface DemoAccount {
   password: string
 }
 
+export interface ProjectMetric {
+  label: string
+  value: string
+}
+
 export interface Project {
   title: string
   subtitle: string
@@ -135,6 +181,8 @@ export interface Project {
   demoUrl?: string
   apiDocsUrl?: string
   category: 'Full Stack' | 'Java Core' | 'Frontend'
+  featured?: boolean
+  metrics?: ProjectMetric[]
   architecture?: string
   features?: string[]
   techCategories?: TechCategory[]
@@ -144,287 +192,221 @@ export interface Project {
   backendRepo?: string
 }
 
-export const marqueeTech = [
-  'Java 17/21',
-  'Spring Boot 3',
-  'Apache Kafka',
-  'AWS (SQS & SNS)',
-  'React 19',
-  'AWS Cloud',
-  'Google Gemini API',
-  'Event-Driven Architecture',
-  'Server-Sent Events (SSE)',
-  'Spring Data JPA',
-  'Docker',
-  'REST APIs',
-  'OpenAPI / Swagger',
-  'Vite 8',
-  'Hibernate',
-  'MySQL',
-  'PostgreSQL',
-  'Git & GitHub',
-  'Maven',
-  'Cyber Security',
-]
-
 export const projects: Project[] = [
   {
-    title: 'MedPlus — Smart Healthcare & Doctor Booking System',
-    subtitle: 'Full-Stack Healthcare & Clinical AI Platform',
-    domain: 'Enterprise Telehealth & AI Clinical Triaging Platform',
+    title: 'MedPlus – Specialist Healthcare & OPD Platform',
+    subtitle: 'Multi-Hospital OPD Booking & Clinical Platform',
+    domain: 'Java 25 · Spring Boot 4 · PostgreSQL · React 19',
     category: 'Full Stack',
+    featured: true,
     description:
-      'An enterprise-grade telehealth platform featuring Google Gemini AI clinical triaging with multi-model failover, real-time doctor appointment slot scheduling, role-based JWT security (Patient/Doctor/Admin), and an interactive dark-mode medical copilot.',
+      'Built a live multi-hospital OPD and specialist booking platform serving 41 doctors across 15 hospitals with a 32-endpoint Spring Boot 4 API, concurrency-safe slot locking, 5-role JWT RBAC, and a React 19 UI.',
+    metrics: [
+      { label: 'REST Endpoints', value: '32 / 8 Controllers' },
+      { label: 'Scale Seeded', value: '41 Doctors · 15 Hospitals' },
+      { label: 'Test Suite', value: '18 JUnit / MockMvc' },
+      { label: 'Security', value: '5-Role JWT RBAC' },
+    ],
     stack: [
-      'Spring Boot 3',
-      'Java 21',
+      'Java 25',
+      'Spring Boot 4',
+      'Spring Security',
+      'Spring Data JPA',
+      'PostgreSQL',
       'React 19',
-      'PostgreSQL (Supabase)',
-      'Google Gemini AI',
       'Tailwind CSS',
-      'REST APIs',
       'Docker',
+      'JUnit 5',
+      'jsPDF',
     ],
     href: 'https://github.com/anas-byte-dev/MedPlus-Frontend',
     frontendRepo: 'https://github.com/anas-byte-dev/MedPlus-Frontend',
     backendRepo: 'https://github.com/anas-byte-dev/MedPlus-Backend',
     demoUrl: 'https://medplus-specialist-healthcare-and-opd.vercel.app/',
     architecture:
-      'Decoupled multi-tier telehealth architecture powered by a high-performance Spring Boot 3 & Java 21 RESTful backend connected to Supabase PostgreSQL, paired with a React 19 frontend styled with Tailwind CSS, featuring an intelligent Google Gemini AI clinical triaging and failover engine.',
+      'Spring Boot 4 REST API (32 endpoints across 8 controllers) backed by PostgreSQL on Supabase and Dockerized on Render, paired with a React 19 + Tailwind CSS + Vite frontend deployed on Vercel.',
     features: [
-      'Google Gemini AI Clinical Triaging: Clinical symptom analysis, automated urgency scoring, and triage categorization with multi-model failover.',
-      'Real-Time Doctor Slot Scheduling: Conflict-free appointment slot booking, dynamic doctor availability calendars, and instant status updates.',
-      'Role-Based JWT Security: Robust stateless security filters with separate authorization scopes for Patients, Doctors, and Administrators.',
-      'Interactive Medical Copilot: Obsidian dark-mode conversational clinical assistant guiding patients through preliminary queries and specialist recommendation.',
-      'Cloud Relational Database: High-availability PostgreSQL database hosted on Supabase with Spring Data JPA entities and connection pooling.',
-      'Containerized DevOps Workflow: Dockerized multi-stage Spring Boot microservice build paired with edge-optimized Vercel deployment for React 19.',
+      'Concurrency-Safe OPD Booking: Prevented double-bookings under concurrent requests using JPA PESSIMISTIC_WRITE row locks, unique active-slot keys, and 30-min Asia/Kolkata OPD slot windows.',
+      'Stateless JWT & 5-Role RBAC: Enforced route and data boundaries across Admin, Hospital, Doctor, Nurse, and Patient roles, with masked PII on public booking lookups.',
+      'Query & Latency Optimization: Eliminated N+1 queries using batch lookups and Spring Cache for faster doctor and hospital search.',
+      'React 19 Patient & Staff UI: Connected GPS location filters, Gemini AI symptom chat, and downloadable jsPDF OPD passes with 0 oxlint warnings.',
+      'Automated Test Coverage: Verified booking, auth, and RBAC flows with 18 passing JUnit 5 and MockMvc integration tests.',
     ],
     techCategories: [
       {
-        category: 'Backend Architecture',
+        category: 'Backend & Security',
         items: [
-          'Spring Boot 3',
-          'Java 21',
-          'Spring Security 6',
+          'Java 25',
+          'Spring Boot 4',
+          'Spring Security (JWT)',
+          '5-Role RBAC',
           'Spring Data JPA',
-          'REST APIs',
-          'Jakarta Validation',
+          'Hibernate',
+          'Spring Cache',
           'Maven',
         ],
       },
       {
-        category: 'AI & Clinical Intelligence',
+        category: 'Database & Locking',
         items: [
-          'Google Gemini AI',
-          'Multi-Model Failover Engine',
-          'Clinical Symptom Triaging',
-          'Interactive Medical Copilot',
+          'PostgreSQL',
+          'PESSIMISTIC_WRITE Locks',
+          'Unique Active-Slot Keys',
+          'Batch Lookups (N+1 Fix)',
+          'SQL Indexing',
         ],
       },
       {
-        category: 'Frontend & UI',
+        category: 'Frontend & Client',
         items: [
           'React 19',
+          'React Router',
           'Tailwind CSS',
-          'Vite',
-          'Lucide Vector Icons',
-          'Dark Mode Telehealth UI',
+          'Axios',
+          'GPS Location Filters',
+          'Gemini AI Chat',
+          'jsPDF OPD Passes',
         ],
       },
       {
-        category: 'Database & DevOps',
+        category: 'Testing & Deployment',
         items: [
-          'PostgreSQL (Supabase)',
-          'Docker & Dockerfile',
-          'JWT Stateless Auth',
-          'Vercel Edge Deployment',
+          'JUnit 5 (18 Tests)',
+          'MockMvc',
+          'Docker (Render)',
+          'Vercel',
+          'oxlint (0 Warnings)',
         ],
       },
     ],
     engineeringPatterns: [
       {
-        label: 'Decoupled 2-Tier Architecture',
+        label: 'Pessimistic Row Locking',
         detail:
-          'Modular separation between the Spring Boot 3 REST API backend and the React 19 single-page application, connected via authenticated RESTful endpoints.',
+          'Used JPA PESSIMISTIC_WRITE locks alongside unique active-slot constraints so concurrent patients cannot book the same 30-minute Asia/Kolkata OPD slot.',
       },
       {
-        label: 'Resilient Multi-Model AI Failover',
+        label: '5-Role RBAC & PII Masking',
         detail:
-          'Graceful degradation strategy switching across Gemini models during rate limits or network issues to ensure uninterrupted clinical triaging.',
+          'Stateless JWT filter enforcing Admin, Hospital, Doctor, Nurse, and Patient scopes while masking sensitive patient PII on public lookup endpoints.',
       },
       {
-        label: 'Role-Based Access Control (RBAC)',
+        label: 'Batch Lookups + Spring Cache',
         detail:
-          'JWT bearer authorization ensuring strictly partitioned portals and data access for Patients, Doctors, and Hospital Admins.',
+          'Replaced lazy per-row queries with batch fetches and Spring Cache to resolve N+1 query bottlenecks across 41 doctors and 15 hospitals.',
       },
       {
-        label: 'Conflict-Free Slot Allocation',
+        label: 'Test-Backed Shipping',
         detail:
-          'Transactional scheduling logic preventing race conditions and double-booking across concurrent doctor appointment requests.',
+          'Validated controller endpoints and lock behavior via 18 JUnit/MockMvc tests and clean lint checks (0 oxlint warnings) before deploying Docker + Vercel.',
       },
     ],
   },
   {
-    title: 'HireSphere AI',
-    subtitle: 'Autonomous AI Recruitment & Talent Intelligence Platform',
-    domain: 'Autonomous Agentic AI & Enterprise Talent Intelligence (ATS)',
+    title: 'Image Encryption & Decryption Desktop Utility',
+    subtitle: 'O(N) Bitwise XOR Stream Utility in Core Java',
+    domain: 'Core Java · Java Swing · File I/O',
+    category: 'Java Core',
+    description:
+      'Desktop utility built with Java Swing that reads local PNG, JPEG, and BMP images into byte arrays and performs reversible O(N) bitwise XOR encryption with 100% SHA-256 verified lossless recovery up to 5.50 MB.',
+    metrics: [
+      { label: 'Complexity', value: 'O(N) Time & Space' },
+      { label: 'Integrity', value: '100% SHA-256 Match' },
+      { label: 'Tested Up To', value: '5.50 MB Images' },
+      { label: 'Formats', value: 'PNG · JPEG · BMP' },
+    ],
+    stack: [
+      'Core Java',
+      'Java Swing',
+      'JFrame / JFileChooser',
+      'FileInputStream',
+      'FileOutputStream',
+      'Bitwise XOR',
+      'SHA-256',
+    ],
+    href: 'https://github.com/anas-byte-dev',
+    architecture:
+      'Pure Core Java Swing desktop application separating UI file-picker dialogs (JFrame, JFileChooser, JOptionPane) from buffered FileInputStream/FileOutputStream byte[] transformation.',
+    features: [
+      'Java Swing GUI: Built an intuitive file selection and key entry workflow using JFrame, JFileChooser, and JOptionPane.',
+      'Direct Byte-Stream I/O: Read local image files directly into a byte[] buffer via FileInputStream and wrote transformed bytes back with FileOutputStream.',
+      'Reversible Bitwise XOR: Applied data[i] ^ key in O(N) time and O(N) space for instant symmetric encryption and decryption (distinct from AES block ciphers).',
+      'Verified Lossless Recovery: Confirmed 100% identical SHA-256 checksums before encryption and after decryption on PNG, JPEG, and BMP files up to 5.50 MB.',
+    ],
+    techCategories: [
+      {
+        category: 'Core Java & I/O',
+        items: [
+          'Core Java',
+          'FileInputStream',
+          'FileOutputStream',
+          'byte[] Buffer Handling',
+          'Exception Handling',
+        ],
+      },
+      {
+        category: 'UI & Verification',
+        items: [
+          'Java Swing',
+          'JFrame',
+          'JFileChooser',
+          'JOptionPane',
+          'SHA-256 Checksum Check',
+        ],
+      },
+    ],
+    engineeringPatterns: [
+      {
+        label: 'O(N) Linear Byte Pass',
+        detail:
+          'Single-pass bitwise XOR (data[i] ^ key) executes in O(N) time and O(N) memory without block-padding overhead.',
+      },
+      {
+        label: 'SHA-256 Integrity Verification',
+        detail:
+          'Verified byte-for-byte identity across original and decrypted PNG/JPEG/BMP images up to 5.50 MB via SHA-256 hashes.',
+      },
+    ],
+  },
+  {
+    title: 'HireSphere AI – Recruitment & ATS Platform',
+    subtitle: 'Full-Stack ATS with SSE Live Sync & Gemini AI',
+    domain: 'Java 17/21 · Spring Boot 3 · React 19 · SSE',
     category: 'Full Stack',
     description:
-      'A full-stack, enterprise-grade Applicant Tracking System (ATS) and talent intelligence engine built using Java 17/21, Spring Boot 3, and React 19. It automates candidate screening using Google Gemini AI, powers real-time candidate-recruiter event synchronization via Server-Sent Events (SSE), and features an interactive turn-by-turn AI interview coach.',
+      'Full-stack Applicant Tracking System with Spring Boot 3, React 19, Server-Sent Events (SSE) for live stage updates, and Google Gemini API resume matching & mock interview practice.',
+    metrics: [
+      { label: 'Live Sync', value: 'Server-Sent Events' },
+      { label: 'AI Engine', value: 'Gemini Resume Fit' },
+      { label: 'Portals', value: 'Candidate · Recruiter · Admin' },
+      { label: 'Packaging', value: 'Multi-stage Docker' },
+    ],
     stack: [
       'Java 17/21',
       'Spring Boot 3',
-      'React 19',
-      'Google Gemini API',
-      'Server-Sent Events (SSE)',
       'Spring Data JPA',
+      'React 19',
+      'Server-Sent Events',
+      'Gemini API',
+      'Swagger / OpenAPI',
       'Docker',
-      'REST APIs',
-      'OpenAPI / Swagger',
-      'Vite 8',
     ],
     href: 'https://github.com/anas-byte-dev/HireSphereAI-FrontEnd',
     frontendRepo: 'https://github.com/anas-byte-dev/HireSphereAI-FrontEnd',
     backendRepo: 'https://github.com/anas-byte-dev/HireSphereAI-BackEnd',
     demoUrl: 'https://hire-sphere-ai.vercel.app/',
     architecture:
-      'Decoupled 2-tier architecture featuring a high-performance Spring Boot 3 REST API on Render and a responsive React 19 SPA deployed on Vercel, bound by a zero-latency SSE real-time event bus.',
+      'Spring Boot 3 REST API packaged in multi-stage Alpine Docker on Render, paired with a Vite + React 19 SPA on Vercel and an SSE event stream for live stage updates.',
     features: [
-      'Candidate Screening & Fit Agent: Analyzes resumes against job requirements, delivering 0–100% semantic match scores, identifying skill gaps, and generating role-specific STAR interview rubrics.',
-      'Interactive AI Mock Interviewer & Coach: Turn-by-turn conversational technical mock interviews with real-time feedback and transcript persistence.',
-      'AI Job & Rubric Generator: Automated one-click creation of job descriptions, responsibilities, and compensation benchmarks.',
-      'Real-Time Data Engine: Zero-reload candidate stage tracking (APPLIED → REVIEWING → SHORTLISTED → INTERVIEW_SCHEDULED) synchronized across sessions via SSE streams.',
-      'Role-Based Workflows: Multi-tenant portals for Candidates, Recruiters, and Administrators with isolated dashboards and permissions.',
-      'Deployment: Multi-stage Dockerized build (eclipse-temurin-17-jre-alpine) deployed on Render Cloud + Vercel edge CDN.',
-    ],
-    techCategories: [
-      {
-        category: 'Backend Architecture',
-        items: [
-          'Java 17/21 (Records, Pattern Matching)',
-          'Spring Boot 3',
-          'Spring Data JPA',
-          'Hibernate',
-          'REST APIs',
-          'OpenAPI / Swagger',
-          'Maven',
-        ],
-      },
-      {
-        category: 'Agentic AI Suite',
-        items: [
-          'Google Gemini API',
-          'Candidate Screening & Fit Agent',
-          'Interactive AI Mock Interviewer & Coach',
-          'AI Job & Rubric Generator',
-          'STAR Interview Rubrics',
-        ],
-      },
-      {
-        category: 'Real-Time & Synchronization',
-        items: [
-          'Server-Sent Events (SSE)',
-          'Zero-latency Event Bus',
-          'Live Stage Sync (Applied to Scheduled)',
-          'Multi-tenant Session Isolation',
-        ],
-      },
-      {
-        category: 'Frontend & UI',
-        items: [
-          'React 19',
-          'Vite 8',
-          'Single Page Application (SPA)',
-          'Responsive Dark/Light UI',
-          'Lucide Vector Icons',
-        ],
-      },
-      {
-        category: 'DevOps & Cloud Hosting',
-        items: [
-          'Multi-stage Docker (eclipse-temurin-17-jre-alpine)',
-          'Render Cloud (Spring Boot REST API)',
-          'Vercel Edge CDN (React SPA)',
-        ],
-      },
-    ],
-    engineeringPatterns: [
-      {
-        label: 'Architecture Overview',
-        detail:
-          'Decoupled 2-tier architecture featuring a high-performance Spring Boot 3 REST API on Render and a responsive React 19 SPA deployed on Vercel, bound by a zero-latency SSE real-time event bus.',
-      },
-      {
-        label: 'Agentic AI Suite',
-        detail:
-          'Candidate Screening & Fit Agent (0–100% semantic match), Interactive Turn-by-Turn AI Mock Interviewer & Coach with persistent transcripts, and automated 1-click Job/Rubric generation.',
-      },
-      {
-        label: 'Real-Time Data Engine',
-        detail:
-          'Zero-reload candidate stage tracking (APPLIED → REVIEWING → SHORTLISTED → INTERVIEW_SCHEDULED) synchronized across sessions via SSE streams.',
-      },
-      {
-        label: 'Role-Based Workflows',
-        detail:
-          'Multi-tenant portals for Candidates, Recruiters, and Administrators with isolated dashboards and permissions.',
-      },
-      {
-        label: 'Deployment & DevOps',
-        detail:
-          'Multi-stage Dockerized build (eclipse-temurin-17-jre-alpine) deployed on Render Cloud + Vercel edge CDN.',
-      },
+      'Resume Screening & Fit Scoring: Parses candidate resumes against job descriptions with 0–100% match scoring and gap analysis.',
+      'Real-Time Stage Tracking: Pushes pipeline transitions (APPLIED → REVIEWING → SHORTLISTED → INTERVIEW_SCHEDULED) to open recruiter/candidate views via SSE.',
+      'Interactive Mock Interviewer: Turn-by-turn technical interview practice with persistent transcripts.',
+      'Multi-Role Portals: Separate views and permissions for Candidates, Recruiters, and Administrators.',
     ],
     demoAccounts: [
-      {
-        role: 'Candidate',
-        email: 'alice@example.com',
-        password: 'candidate123',
-      },
-      {
-        role: 'Recruiter',
-        email: 'recruiter@techcorp.com',
-        password: 'recruiter123',
-      },
-      {
-        role: 'Admin',
-        email: 'admin@hiresphere.ai',
-        password: 'admin123',
-      },
-    ],
-  },
-  {
-    title: 'File Encryption & Decryption System',
-    subtitle: 'Cryptographic Desktop Application',
-    category: 'Java Core',
-    description:
-      'A robust Java desktop utility delivering secure AES/custom cryptographic operations on files, built using Core Java, advanced file I/O streams, and solid OOP patterns.',
-    stack: ['Java 17', 'File I/O Streams', 'OOP', 'Cryptography', 'Exception Handling'],
-    href: 'https://github.com/anas-byte-dev',
-    architecture: 'Layered Object-Oriented architecture separating encryption algorithms, file buffer controllers, and UI/CLI validation layers.',
-    features: [
-      'High-throughput binary and text file encryption & decryption',
-      'Strict input verification with custom exception handling mechanisms',
-      'Memory-efficient stream processing preventing buffer overflows on large files',
-      'Secure key management principles and zero data leakage',
-    ],
-  },
-  {
-    title: 'Personal Developer Portfolio',
-    subtitle: 'Modern Engineering Showcase',
-    category: 'Frontend',
-    description:
-      'High-performance, modern developer portfolio featuring fluid motion physics, multi-mode theme switching (Dark, Light, and Eye Comfort), dynamic project exploration, and responsive glassmorphism design.',
-    stack: ['Next.js 16', 'React 19', 'Framer Motion', 'Tailwind CSS', 'TypeScript'],
-    href: 'https://github.com/anas-byte-dev/Portfolio-Website',
-    demoUrl: 'https://anas-sidd-portfolio.vercel.app/',
-    architecture: 'Next.js App Router with server-rendered layout, client-side motion physics, and accessible responsive components.',
-    features: [
-      'Multi-mode theme system supporting Dark, Warm Light, and Eye Comfort modes',
-      'Physics-based Framer Motion scroll reveals & 3D tilt interaction cards',
-      'Interactive category filtering across technical skills and engineering projects',
-      'Fluid Lenis smooth scrolling with section active tracking & back-to-top',
-      'One-click clipboard actions, PDF resume download, and confetti animations',
+      { role: 'Candidate', email: 'alice@example.com', password: 'candidate123' },
+      { role: 'Recruiter', email: 'recruiter@techcorp.com', password: 'recruiter123' },
+      { role: 'Admin', email: 'admin@hiresphere.ai', password: 'admin123' },
     ],
   },
 ]
@@ -432,76 +414,83 @@ export const projects: Project[] = [
 export const experience = [
   {
     org: 'QSpiders, Noida',
-    role: 'Java Full Stack Development Training',
+    role: 'Java Full Stack Training',
     period: 'Jul 2026 – Present',
     points: [
-      'Core Java, Advanced Java, Spring Boot, Spring MVC, Hibernate, REST APIs, JDBC, MySQL, and React.js.',
-      'Hands-on practice with MVC architecture, CRUD operations, database design, and asynchronous messaging with Apache Kafka & AWS SQS/SNS.',
+      'Ongoing Java (8/17/25, OOP, Collections, Exceptions), Spring Boot, Spring Security, JPA, Hibernate, and REST API training.',
+      'Practicing React 19, JavaScript, TypeScript, HTML5/CSS3, MySQL, DBMS, Data Structures, and Git/GitHub workflows.',
     ],
   },
   {
-    org: 'NareshIT, Ameerpet, Hyderabad',
+    org: 'NareshIT, Hyderabad',
     role: 'Core Java Training',
     period: 'Mar 2022 – May 2022',
     points: [
-      'Object-oriented programming, collections framework, and exception handling.',
+      'Studied Core Java OOP (Inheritance, Polymorphism, Abstraction, Encapsulation, Interfaces, Strings).',
+      'Practiced Collections, Generics, Exception Handling, File I/O, Multithreading basics, and Data Structures.',
     ],
   },
 ]
 
 export const education = [
   {
-    degree: 'B.Tech, Computer Science & Engineering (Cyber Security)',
-    school: 'Government Engineering College, Samastipur, Bihar',
-    university: 'Bihar Engineering University',
+    degree: 'B.Tech in Computer Science and Engineering (Cyber Security)',
+    school: 'Government Engineering College, Samastipur',
+    university: 'Bihar Engineering University · Samastipur, Bihar',
     period: '2023 – 2026',
-    score: 'CGPA 7.6 / 10',
+    score: 'CGPA: 7.6 / 10',
   },
   {
-    degree: 'Diploma, Computer Science & Engineering',
-    school: 'Maulana Azad National Urdu University, Hyderabad',
-    university: '',
+    degree: 'Diploma in Computer Science and Engineering',
+    school: 'Maulana Azad National Urdu University (MANUU)',
+    university: 'Hyderabad, Telangana',
     period: '2019 – 2022',
-    score: 'CGPA 9.02 / 10',
+    score: 'CGPA: 9.02 / 10 (Distinction)',
   },
 ]
 
 export const certifications = [
   {
-    title: 'Fundamentals of Object Oriented Programming',
+    title: 'Fundamentals of Object-Oriented Programming',
     issuer: 'NPTEL',
-    detail: 'Elite — 62%',
+    detail: 'Elite (62%) · May 2026',
   },
   {
-    title: 'PostgreSQL',
+    title: 'RDBMS PostgreSQL Training',
     issuer: 'Spoken Tutorial, IIT Bombay',
-    detail: 'Certified',
+    detail: 'Jun 2025',
   },
   {
-    title: 'Data Analytics Essentials',
-    issuer: 'Cisco',
-    detail: 'Certified',
+    title: 'Python 3.4.3 Training',
+    issuer: 'Spoken Tutorial, IIT Bombay',
+    detail: 'Feb 2024',
   },
   {
-    title: 'Effective Leadership',
-    issuer: 'HP LIFE',
+    title: 'AI Skills Passport',
+    issuer: 'Ernst & Young (EY) and Microsoft',
     detail: 'Certified',
   },
 ]
 
 export const leadership = [
   {
-    role: 'Training & Placement Coordinator',
-    org: 'Government Engineering College, Samastipur',
+    role: 'Training and Placement Coordinator',
+    org: 'GEC Samastipur',
     period: 'Dec 2025 – May 2026',
-    description:
-      'Coordinated communication between students, faculty, and recruiters during placement drives.',
+    metric: '200+ Students',
+    points: [
+      'Coordinated campus recruitment drives and interview schedules for 200+ students with HR and faculty.',
+      'Supported resume-building workshops, aptitude prep sessions, and mock interviews for graduating peers.',
+    ],
   },
   {
-    role: 'Startup Cell Representative',
-    org: 'Government Engineering College, Samastipur',
+    role: 'Startup Cell Student Representative',
+    org: 'GEC Samastipur',
     period: 'Aug 2025 – May 2026',
-    description:
-      'Represented students in Startup Cell activities and campus innovation events.',
+    metric: '150+ Participants',
+    points: [
+      'Organized technical hackathons and coding workshops for 150+ participants across engineering batches.',
+      'Assisted student teams with technical project ideation, prototype planning, and campus event coordination.',
+    ],
   },
 ]
