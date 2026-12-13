@@ -19,16 +19,18 @@ const siteUrl = 'https://anas-sidd-portfolio.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Anas Siddiqui | Java Full Stack Developer',
+  title: 'Anas Siddiqui — Software Engineer (Java, Spring Boot, React)',
   description:
-    'Portfolio of Anas Siddiqui — Java Full Stack Developer building full-stack applications with Java, Spring Boot, React.js, MySQL, and REST APIs.',
+    'Portfolio of Anas Siddiqui — 2026 B.Tech CSE (Cyber Security) graduate building backend APIs and full-stack apps with Java, Spring Boot, PostgreSQL, and React 19.',
   keywords: [
     'Anas Siddiqui',
-    'Java Full Stack Developer',
+    'Software Engineer',
+    'Java Developer',
     'Spring Boot',
-    'React.js',
+    'Full Stack Developer',
+    'React 19',
+    'PostgreSQL',
     'MySQL',
-    'REST APIs',
     'Portfolio',
   ],
   authors: [{ name: 'Anas Siddiqui' }],
@@ -40,17 +42,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: siteUrl,
-    title: 'Anas Siddiqui | Java Full Stack Developer',
+    title: 'Anas Siddiqui — Software Engineer',
     description:
-      'Full-stack applications with Java, Spring Boot, React.js, MySQL, and REST APIs.',
+      'Software Engineer building backend systems and full-stack web apps with Java, Spring Boot, PostgreSQL, and React 19.',
     siteName: 'Anas Siddiqui',
     images: ['/favicon-round.png'],
   },
   twitter: {
     card: 'summary',
-    title: 'Anas Siddiqui | Java Full Stack Developer',
+    title: 'Anas Siddiqui — Software Engineer',
     description:
-      'Full-stack applications with Java, Spring Boot, React.js, MySQL, and REST APIs.',
+      'Software Engineer building backend systems and full-stack web apps with Java, Spring Boot, PostgreSQL, and React 19.',
     images: ['/favicon-round.png'],
   },
 }
