@@ -20,7 +20,12 @@ import { SectionHeading } from './section-heading'
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './icons'
 
 export function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  })
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
   const [isSending, setIsSending] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -34,56 +39,80 @@ export function Contact() {
     setTimeout(() => setCopiedKey(null), 2200)
   }
 
+  async function sendViaBrowserFormSubmit() {
+    const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: form.name,
+        email: form.email,
+        _subject: `[Portfolio] ${form.subject || 'Inquiry'} — from ${form.name}`,
+        message: form.message,
+        _replyto: form.email,
+        _captcha: 'false',
+        _template: 'table',
+      }),
+    })
+
+    const data = await res.json()
+
+    if (data.message && data.message.toLowerCase().includes('activation')) {
+      throw new Error(
+        `One-time setup needed: FormSubmit sent an activation email to ${profile.email}. Open Gmail (check Spam too) and click Activate once to enable instant delivery.`,
+      )
+    }
+
+    if (!res.ok || (data.success !== true && data.success !== 'true')) {
+      throw new Error(data.message || 'Failed to dispatch message.')
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setIsSending(true)
     setErrorMessage(null)
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      // 1. Try server route first (supports instant Gmail SMTP, Web3Forms, Discord/Telegram webhooks, and server FormSubmit)
+      const apiRes = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          _subject: `New Portfolio Message from ${form.name}`,
-          message: form.message,
-          _replyto: form.email,
-          _captcha: 'false',
-          _template: 'table',
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
       })
 
-      const data = await res.json()
+      const apiData = await apiRes.json().catch(() => ({}))
 
-      if (data.message && data.message.toLowerCase().includes('activation')) {
-        throw new Error(
-          `Action Required: FormSubmit sent an 'Activate Form' confirmation to ${profile.email}. Please open Gmail (check Spam as well) and click the link once to enable form delivery.`,
-        )
-      }
-
-      if (!res.ok || (data.success !== true && data.success !== 'true')) {
-        throw new Error(data.message || 'Failed to dispatch message.')
+      if (!apiRes.ok) {
+        if (apiData.needsClientFallback) {
+          await sendViaBrowserFormSubmit()
+        } else {
+          throw new Error(
+            apiData.error || 'Could not deliver message from server.',
+          )
+        }
+      } else if (!apiData.success) {
+        throw new Error(apiData.error || 'Message was not confirmed.')
       }
 
       setSubmittedName(form.name)
       setSubmittedEmail(form.email)
       setIsSubmitted(true)
-      setForm({ name: '', email: '', message: '' })
+      setForm({ name: '', email: '', subject: '', message: '' })
 
       confetti({
         particleCount: 70,
         spread: 65,
         origin: { y: 0.65 },
       })
-    } catch (err: any) {
-      setErrorMessage(
-        err.message ||
-          'Failed to send message. You can also send via your email client directly.',
-      )
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Failed to send message. You can send directly via your email app below.'
+      setErrorMessage(msg)
     } finally {
       setIsSending(false)
     }
@@ -91,7 +120,7 @@ export function Contact() {
 
   const handleMailtoFallback = () => {
     const subject = encodeURIComponent(
-      `Portfolio inquiry from ${form.name || 'Visitor'}`,
+      form.subject || `Portfolio inquiry from ${form.name || 'Visitor'}`,
     )
     const body = encodeURIComponent(
       `${form.message}\n\n— ${form.name} (${form.email})`,
@@ -245,21 +274,11 @@ export function Contact() {
                 <motion.form
                   key="form"
                   onSubmit={handleSubmit}
-                  action={`https://formsubmit.co/${profile.email}`}
-                  method="POST"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   className="grid gap-4"
                 >
-                  <input type="hidden" name="_captcha" value="false" />
-                  <input type="hidden" name="_template" value="table" />
-                  <input
-                    type="hidden"
-                    name="_subject"
-                    value={`New Portfolio Message - Anas Siddiqui`}
-                  />
-
                   {errorMessage && (
                     <div className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -276,45 +295,67 @@ export function Contact() {
                     </div>
                   )}
 
-                  <div className="grid gap-1.5">
-                    <label
-                      htmlFor="name"
-                      className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-                    >
-                      Your Name
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      required
-                      disabled={isSending}
-                      value={form.name}
-                      onChange={(e) =>
-                        setForm({ ...form, name: e.target.value })
-                      }
-                      placeholder="Your name"
-                      className="rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary disabled:opacity-60"
-                    />
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-1.5">
+                      <label
+                        htmlFor="name"
+                        className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                      >
+                        Your Name
+                      </label>
+                      <input
+                        id="name"
+                        name="name"
+                        required
+                        disabled={isSending}
+                        value={form.name}
+                        onChange={(e) =>
+                          setForm({ ...form, name: e.target.value })
+                        }
+                        placeholder="Your name"
+                        className="rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary disabled:opacity-60"
+                      />
+                    </div>
+
+                    <div className="grid gap-1.5">
+                      <label
+                        htmlFor="email"
+                        className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                      >
+                        Your Email
+                      </label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        required
+                        disabled={isSending}
+                        value={form.email}
+                        onChange={(e) =>
+                          setForm({ ...form, email: e.target.value })
+                        }
+                        placeholder="you@company.com"
+                        className="rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary disabled:opacity-60"
+                      />
+                    </div>
                   </div>
 
                   <div className="grid gap-1.5">
                     <label
-                      htmlFor="email"
+                      htmlFor="subject"
                       className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      Your Email
+                      Subject
                     </label>
                     <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
+                      id="subject"
+                      name="subject"
                       disabled={isSending}
-                      value={form.email}
+                      value={form.subject}
                       onChange={(e) =>
-                        setForm({ ...form, email: e.target.value })
+                        setForm({ ...form, subject: e.target.value })
                       }
-                      placeholder="you@company.com"
+                      placeholder="Software Engineer Role / Project Inquiry"
                       className="rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary disabled:opacity-60"
                     />
                   </div>
@@ -330,7 +371,7 @@ export function Contact() {
                       id="message"
                       name="message"
                       required
-                      rows={5}
+                      rows={4}
                       disabled={isSending}
                       value={form.message}
                       onChange={(e) =>
@@ -371,10 +412,10 @@ export function Contact() {
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
                   <h3 className="text-xl font-bold text-foreground">
-                    Message Sent
+                    Message Delivered
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    Thanks, <strong className="text-foreground">{submittedName}</strong>. Your message was sent to{' '}
+                    Thanks, <strong className="text-foreground">{submittedName}</strong>. Your message was sent directly to{' '}
                     <strong className="text-primary">{profile.email}</strong> with{' '}
                     <span className="text-foreground">{submittedEmail}</span> as reply-to.
                   </p>
